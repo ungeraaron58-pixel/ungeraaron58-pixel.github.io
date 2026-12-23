@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <title>Mein Berg</title>
+  <meta name="description" content="Dein Tourenbuch für die Berge: Touren, Karte, Skills und Ausrüstung.">
+  <meta name="robots" content="noindex">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mein Berg">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #f5fbf5; color: #171d19; font: 17px/1.5 -apple-system, system-ui, sans-serif; }
+    #laden, #anleitung { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #laden img, #anleitung img { width: 88px; height: 88px; border-radius: 20px; }
+    #anleitung { z-index: 10; background: #f5fbf5; padding: 24px; box-sizing: border-box; overflow: auto; }
+    #anleitung[hidden] { display: none; }
+    #anleitung h1 { font-size: 26px; line-height: 1.2; margin: 20px 0 4px; text-align: center; }
+    #anleitung ol { max-width: 340px; padding-left: 24px; }
+    #anleitung li { margin: 12px 0; }
+    #anleitung p { max-width: 340px; margin: 4px 0 20px; }
+    #anleitung button { font: inherit; color: #1b6b4a; background: none; border: 0; padding: 12px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="laden"><img src="icons/Icon-192.png" alt=""><p>Mein Berg wird geladen …</p></div>
+
+  <!-- Nur auf dem iPhone im Browser: Safari löscht Daten von Webseiten, die man
+       länger nicht öffnet. Vom Startbildschirm aus bleiben sie erhalten. -->
+  <div id="anleitung" hidden>
+    <img src="icons/Icon-192.png" alt="">
+    <h1>Mein Berg installieren</h1>
+    <ol>
+      <li>Öffne diese Seite in <b>Safari</b>.</li>
+      <li>Tippe auf <b>Teilen</b> (Viereck mit Pfeil nach oben). Siehst du es nicht, tippe zuerst auf <b>•••</b>.</li>
+      <li>Wähle <b>Zum Home-Bildschirm</b> und dann <b>Hinzufügen</b>.</li>
+      <li>Öffne <b>Mein Berg</b> ab jetzt über das neue Symbol.</li>
+    </ol>
+    <p>Trage Touren erst dort ein. Im Browser können sie verloren gehen.</p>
+    <button type="button" id="weiter">Nur kurz im Browser ansehen</button>
+  </div>
+  <script>
+    (function () {
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var installiert = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+      var a = document.getElementById('anleitung');
+      if (ios && !installiert) a.hidden = false;
+      document.getElementById('weiter').onclick = function () { a.hidden = true; };
+      addEventListener('flutter-first-frame', function () { document.getElementById('laden').remove(); });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
